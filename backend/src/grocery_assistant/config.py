@@ -6,9 +6,8 @@ class Settings(BaseSettings):
 
     ollama_url: str = "http://localhost:11434"
     ollama_model: str = "llama3.1"
-    # Comma-separated origins allowed to call the API (Firebase Hosting URL, localhost...)
     cors_origins: str = "http://localhost:5000,http://localhost:8080"
-    api_token: str = ""  # Optional shared secret; empty disables auth
+    api_token: str = ""
 
     @property
     def cors_origin_list(self) -> list[str]:

@@ -1,4 +1,3 @@
-// Caches the app shell only; API calls always go to the network
 const CACHE = "ga-shell-v1";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest", "icons/icon.svg"];
 
