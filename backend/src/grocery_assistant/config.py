@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     ollama_model: str = "llama3.1"
     cors_origins: str = "http://localhost:5000,http://localhost:8080"
     api_token: str = ""
+    database_url: str = "sqlite:///grocery.db"
 
     @property
     def cors_origin_list(self) -> list[str]:

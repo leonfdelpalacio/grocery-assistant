@@ -230,3 +230,6 @@ models/*
 .firebase/
 firebase-debug.log
 node_modules/
+
+# Local SQLite databases
+*.db
