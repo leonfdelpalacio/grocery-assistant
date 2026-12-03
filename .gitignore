@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project
+data/raw/
+data/processed/
+models/*
+!models/.gitkeep
+.firebase/
+firebase-debug.log
+node_modules/
+
+# Local SQLite databases
+*.db
