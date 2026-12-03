@@ -38,3 +38,25 @@ def test_add_item_rejects_invalid_payload(client, payload):
 def test_add_item_strips_whitespace(client):
     created = client.post("/api/pantry", json={"name": "  milk ", "unit": " l "}).json()
     assert (created["name"], created["unit"]) == ("milk", "l")
+
+
+def test_update_item_changes_only_given_fields(client):
+    created = client.post("/api/pantry", json={"name": "milk", "quantity": 2, "unit": "l"})
+    item_id = created.json()["id"]
+    updated = client.patch(f"/api/pantry/{item_id}", json={"quantity": 0.5})
+    assert updated.status_code == 200
+    assert updated.json() == {"id": item_id, "name": "milk", "quantity": 0.5, "unit": "l"}
+    assert client.get("/api/pantry").json() == [updated.json()]
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [{"name": None}, {"quantity": None}, {"name": ""}, {"quantity": -1}],
+)
+def test_update_item_rejects_invalid_payload(client, payload):
+    item_id = client.post("/api/pantry", json={"name": "milk"}).json()["id"]
+    assert client.patch(f"/api/pantry/{item_id}", json=payload).status_code == 422
+
+
+def test_update_missing_returns_404(client):
+    assert client.patch("/api/pantry/999", json={"quantity": 1}).status_code == 404

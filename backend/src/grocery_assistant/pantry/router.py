@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException
 from sqlmodel import select
 
 from grocery_assistant.db import SessionDep
-from grocery_assistant.pantry.models import PantryItem, PantryItemIn
+from grocery_assistant.pantry.models import PantryItem, PantryItemIn, PantryItemUpdate
 
 router = APIRouter(tags=["pantry"])
 
@@ -21,10 +21,24 @@ def add_item(item: PantryItemIn, session: SessionDep) -> PantryItem:
     return new
 
 
-@router.delete("/{item_id}", status_code=204)
-def delete_item(item_id: int, session: SessionDep) -> None:
+def get_item_or_404(session: SessionDep, item_id: int) -> PantryItem:
     item = session.get(PantryItem, item_id)
     if item is None:
         raise HTTPException(status_code=404, detail="Item not found")
-    session.delete(item)
+    return item
+
+
+@router.patch("/{item_id}", response_model=PantryItem)
+def update_item(item_id: int, changes: PantryItemUpdate, session: SessionDep) -> PantryItem:
+    item = get_item_or_404(session, item_id)
+    item.sqlmodel_update(changes.model_dump(exclude_unset=True))
+    session.add(item)
+    session.commit()
+    session.refresh(item)
+    return item
+
+
+@router.delete("/{item_id}", status_code=204)
+def delete_item(item_id: int, session: SessionDep) -> None:
+    session.delete(get_item_or_404(session, item_id))
     session.commit()
