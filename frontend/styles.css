@@ -16,8 +16,12 @@ input, button { font: inherit; padding: .6rem; border-radius: .5rem; border: 1px
 #add-form input { flex: 1; min-width: 0; }
 button { background: var(--accent); color: #fff; border: none; }
 ul { list-style: none; padding: 0; }
-li { display: flex; justify-content: space-between; align-items: center; background: var(--card); padding: .7rem; margin: .4rem 0; border-radius: .5rem; }
-li button { background: transparent; color: #c62828; padding: .2rem .5rem; }
+li { display: flex; align-items: center; gap: .4rem; background: var(--card); padding: .7rem; margin: .4rem 0; border-radius: .5rem; }
+li .name { flex: 1; }
+li .qty { min-width: 4.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+li button { background: transparent; padding: .2rem .6rem; }
+li .step { color: var(--accent); font-size: 1.2rem; border: 1px solid #8884; }
+li .delete { color: #c62828; }
 #settings { margin-top: 2rem; }
 #settings-form { flex-direction: column; margin-top: .5rem; }
 #settings-form label { display: flex; flex-direction: column; gap: .2rem; }

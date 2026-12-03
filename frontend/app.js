@@ -31,13 +31,39 @@ async function refresh() {
   }
 }
 
+function button(label, className, onClick) {
+  const b = document.createElement("button");
+  b.textContent = label;
+  b.className = className;
+  b.onclick = async () => {
+    try { await onClick(); } catch (err) { alert(err.message); }
+    refresh();
+  };
+  return b;
+}
+
+function setQuantity(item, quantity) {
+  return api(`/api/pantry/${item.id}`, {
+    method: "PATCH",
+    body: JSON.stringify({ quantity: Math.max(0, quantity) }),
+  });
+}
+
 function renderItem(item) {
   const li = document.createElement("li");
-  li.textContent = `${item.name} — ${item.quantity} ${item.unit}`;
-  const del = document.createElement("button");
-  del.textContent = "✕";
-  del.onclick = async () => { await api(`/api/pantry/${item.id}`, { method: "DELETE" }); refresh(); };
-  li.append(del);
+  const label = document.createElement("span");
+  label.className = "name";
+  label.textContent = item.name;
+  const qty = document.createElement("span");
+  qty.className = "qty";
+  qty.textContent = `${item.quantity} ${item.unit}`;
+  li.append(
+    label,
+    button("−", "step", () => setQuantity(item, item.quantity - 1)),
+    qty,
+    button("+", "step", () => setQuantity(item, item.quantity + 1)),
+    button("✕", "delete", () => api(`/api/pantry/${item.id}`, { method: "DELETE" })),
+  );
   return li;
 }
 
