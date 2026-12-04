@@ -21,6 +21,7 @@ li .name { flex: 1; }
 li .qty { min-width: 4.5rem; text-align: center; font-variant-numeric: tabular-nums; }
 li button { background: transparent; padding: .2rem .6rem; }
 li .step { color: var(--accent); font-size: 1.2rem; border: 1px solid #8884; }
+li .step:disabled { opacity: .35; }
 li .delete { color: #c62828; }
 #settings { margin-top: 2rem; }
 #settings-form { flex-direction: column; margin-top: .5rem; }

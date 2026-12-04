@@ -57,9 +57,11 @@ function renderItem(item) {
   const qty = document.createElement("span");
   qty.className = "qty";
   qty.textContent = `${item.quantity} ${item.unit}`;
+  const decrement = button("−", "step", () => setQuantity(item, item.quantity - 1));
+  decrement.disabled = item.quantity <= 0;
   li.append(
     label,
-    button("−", "step", () => setQuantity(item, item.quantity - 1)),
+    decrement,
     qty,
     button("+", "step", () => setQuantity(item, item.quantity + 1)),
     button("✕", "delete", () => api(`/api/pantry/${item.id}`, { method: "DELETE" })),
