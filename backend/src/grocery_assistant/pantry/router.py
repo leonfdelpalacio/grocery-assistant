@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from sqlmodel import select
+from sqlmodel import func, select
 
 from grocery_assistant.db import SessionDep
 from grocery_assistant.pantry.models import PantryItem, PantryItemIn, PantryItemUpdate
@@ -9,7 +9,8 @@ router = APIRouter(tags=["pantry"])
 
 @router.get("", response_model=list[PantryItem])
 def list_items(session: SessionDep) -> list[PantryItem]:
-    return list(session.exec(select(PantryItem)).all())
+    statement = select(PantryItem).order_by(func.lower(PantryItem.name), PantryItem.id)
+    return list(session.exec(statement).all())
 
 
 @router.post("", response_model=PantryItem, status_code=201)

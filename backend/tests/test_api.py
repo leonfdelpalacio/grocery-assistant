@@ -60,3 +60,9 @@ def test_update_item_rejects_invalid_payload(client, payload):
 
 def test_update_missing_returns_404(client):
     assert client.patch("/api/pantry/999", json={"quantity": 1}).status_code == 404
+
+
+def test_list_items_sorted_by_name_case_insensitive(client):
+    for name in ["eggs", "Apples", "bread"]:
+        client.post("/api/pantry", json={"name": name})
+    assert [i["name"] for i in client.get("/api/pantry").json()] == ["Apples", "bread", "eggs"]
