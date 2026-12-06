@@ -29,6 +29,11 @@ def get_item_or_404(session: SessionDep, item_id: int) -> PantryItem:
     return item
 
 
+@router.get("/{item_id}", response_model=PantryItem)
+def get_item(item_id: int, session: SessionDep) -> PantryItem:
+    return get_item_or_404(session, item_id)
+
+
 @router.patch("/{item_id}", response_model=PantryItem)
 def update_item(item_id: int, changes: PantryItemUpdate, session: SessionDep) -> PantryItem:
     item = get_item_or_404(session, item_id)

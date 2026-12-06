@@ -66,3 +66,14 @@ def test_list_items_sorted_by_name_case_insensitive(client):
     for name in ["eggs", "Apples", "bread"]:
         client.post("/api/pantry", json={"name": name})
     assert [i["name"] for i in client.get("/api/pantry").json()] == ["Apples", "bread", "eggs"]
+
+
+def test_get_item(client):
+    created = client.post("/api/pantry", json={"name": "milk", "quantity": 2, "unit": "l"}).json()
+    response = client.get(f"/api/pantry/{created['id']}")
+    assert response.status_code == 200
+    assert response.json() == created
+
+
+def test_get_missing_returns_404(client):
+    assert client.get("/api/pantry/999").status_code == 404
