@@ -1,8 +1,25 @@
 import pytest
+from sqlalchemy.exc import OperationalError
+
+from grocery_assistant.db import get_session
+from grocery_assistant.main import app
 
 
 def test_health(client):
-    assert client.get("/health").json()["status"] == "ok"
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json()["database"] == "ok"
+
+
+def test_health_reports_unavailable_database(client):
+    class BrokenSession:
+        def exec(self, *_):
+            raise OperationalError("SELECT 1", {}, Exception("db down"))
+
+    app.dependency_overrides[get_session] = lambda: BrokenSession()
+    response = client.get("/health")
+    assert response.status_code == 503
+    assert response.json()["database"] == "unavailable"
 
 
 def test_pantry_crud(client):
