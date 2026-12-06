@@ -49,6 +49,11 @@ function setQuantity(item, quantity) {
   });
 }
 
+async function deleteItem(item) {
+  if (!confirm(`¿Eliminar ${item.name}?`)) return;
+  await api(`/api/pantry/${item.id}`, { method: "DELETE" });
+}
+
 function renderItem(item) {
   const li = document.createElement("li");
   const label = document.createElement("span");
@@ -64,7 +69,7 @@ function renderItem(item) {
     decrement,
     qty,
     button("+", "step", () => setQuantity(item, item.quantity + 1)),
-    button("✕", "delete", () => api(`/api/pantry/${item.id}`, { method: "DELETE" })),
+    button("✕", "delete", () => deleteItem(item)),
   );
   return li;
 }

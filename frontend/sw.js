@@ -1,4 +1,4 @@
-const CACHE = "ga-shell-v3";
+const CACHE = "ga-shell-v4";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest", "icons/icon.svg"];
 
 self.addEventListener("install", (e) => {
