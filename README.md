@@ -25,6 +25,7 @@ backend/                 FastAPI API (Python)
     ocr/                 Receipt OCR
     matching/            Semantic product matching
     pantry/              Pantry CRUD (API router + models)
+    purchases/           Purchase history (API router + models)
     config.py            Settings from env vars (GA_*)
     db.py                SQLite engine and session dependency
     main.py              App entrypoint
@@ -62,6 +63,8 @@ Interactive docs at `/docs` once the backend is running.
 | `POST` | `/api/pantry` | Create an item |
 | `PATCH` | `/api/pantry/{id}` | Partially update an item |
 | `DELETE` | `/api/pantry/{id}` | Delete an item |
+| `GET` | `/api/purchases` | List purchases, newest first. Filters: `name`, `since`, `until` |
+| `POST` | `/api/purchases` | Record a purchase |
 
 `/api/*` routes require `Authorization: Bearer <GA_API_TOKEN>` when `GA_API_TOKEN` is set.
 
