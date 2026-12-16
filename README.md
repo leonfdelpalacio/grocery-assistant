@@ -1,5 +1,7 @@
 # grocery-assistant
 
+[![CI](https://github.com/leonfdelpalacio/grocery-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/leonfdelpalacio/grocery-assistant/actions/workflows/ci.yml)
+
 Local-first AI grocery assistant that tracks your pantry, forecasts what you'll run out of, and plans your shopping. LLM agent with tool calling + LightGBM demand forecasting + receipt OCR + semantic product matching. Runs fully local with Ollama.
 
 ## Architecture
@@ -24,6 +26,7 @@ backend/                 FastAPI API (Python)
     matching/            Semantic product matching
     pantry/              Pantry CRUD (API router + models)
     config.py            Settings from env vars (GA_*)
+    db.py                SQLite engine and session dependency
     main.py              App entrypoint
   tests/
 frontend/                Installable PWA (no build step)
@@ -46,6 +49,21 @@ make web         # PWA on http://localhost:5000
 Or everything with Docker (backend + Ollama): `make up`.
 
 ML extras (LightGBM, OCR, embeddings): `pip install -e "backend[ml]"`.
+
+## API
+
+Interactive docs at `/docs` once the backend is running.
+
+| Method | Path | Description |
+|---|---|---|
+| `GET` | `/health` | Service and database status (`503` if the database is unreachable) |
+| `GET` | `/api/pantry` | List pantry items, sorted by name |
+| `GET` | `/api/pantry/{id}` | Get a single item |
+| `POST` | `/api/pantry` | Create an item |
+| `PATCH` | `/api/pantry/{id}` | Partially update an item |
+| `DELETE` | `/api/pantry/{id}` | Delete an item |
+
+`/api/*` routes require `Authorization: Bearer <GA_API_TOKEN>` when `GA_API_TOKEN` is set.
 
 ## Using it from your phone
 
