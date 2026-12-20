@@ -21,7 +21,7 @@ The heavy stuff (LLM, models, data) stays local; Firebase only serves the app sh
 backend/                 FastAPI API (Python)
   src/grocery_assistant/
     agent/               LLM agent + tools (Ollama)
-    forecasting/         LightGBM demand forecasting
+    forecasting/         Restock forecasting (median-interval baseline, LightGBM next)
     ocr/                 Receipt OCR
     matching/            Semantic product matching
     pantry/              Pantry CRUD (API router + models)
@@ -65,6 +65,7 @@ Interactive docs at `/docs` once the backend is running.
 | `DELETE` | `/api/pantry/{id}` | Delete an item |
 | `GET` | `/api/purchases` | List purchases, newest first. Filters: `name`, `since`, `until` |
 | `POST` | `/api/purchases` | Record a purchase |
+| `GET` | `/api/forecast` | Estimated next purchase per product, soonest first |
 
 `/api/*` routes require `Authorization: Bearer <GA_API_TOKEN>` when `GA_API_TOKEN` is set.
 
