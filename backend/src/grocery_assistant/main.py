@@ -9,6 +9,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from grocery_assistant import __version__
 from grocery_assistant.config import settings
 from grocery_assistant.db import SessionDep, init_db
+from grocery_assistant.forecasting.router import router as forecast_router
 from grocery_assistant.pantry.router import router as pantry_router
 from grocery_assistant.purchases.router import router as purchases_router
 
@@ -48,3 +49,4 @@ def health(session: SessionDep) -> JSONResponse:
 
 app.include_router(pantry_router, prefix="/api/pantry", dependencies=[Depends(require_token)])
 app.include_router(purchases_router, prefix="/api/purchases", dependencies=[Depends(require_token)])
+app.include_router(forecast_router, prefix="/api/forecast", dependencies=[Depends(require_token)])
