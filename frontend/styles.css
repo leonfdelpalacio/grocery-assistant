@@ -7,6 +7,7 @@ body {
 }
 header { display: flex; align-items: center; justify-content: space-between; }
 h1 { font-size: 1.4rem; }
+h2 { font-size: 1.1rem; margin-top: 1.5rem; }
 .status { font-size: .8rem; padding: .2rem .6rem; border-radius: 1rem; background: #999; color: #fff; }
 .status.ok { background: var(--accent); }
 .status.err { background: #c62828; }
@@ -26,3 +27,6 @@ li .delete { color: #c62828; }
 #settings { margin-top: 2rem; }
 #settings-form { flex-direction: column; margin-top: .5rem; }
 #settings-form label { display: flex; flex-direction: column; gap: .2rem; }
+#forecast .due { font-size: .9rem; opacity: .75; }
+#forecast .soon .due { color: #ef6c00; opacity: 1; }
+#forecast .overdue .due { color: #c62828; opacity: 1; font-weight: 600; }

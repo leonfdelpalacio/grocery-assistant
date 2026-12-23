@@ -23,12 +23,35 @@ async function refresh() {
   try {
     await api("/health");
     setStatus(true, "online");
-    const items = await api("/api/pantry");
+    const [items, forecast] = await Promise.all([api("/api/pantry"), api("/api/forecast")]);
     $("#items").replaceChildren(...items.map(renderItem));
+    $("#forecast").replaceChildren(...forecast.map(renderForecast));
+    $("#forecast-section").hidden = forecast.length === 0;
   } catch (e) {
     setStatus(false, "offline");
     console.warn(e);
   }
+}
+
+function dueLabel(days) {
+  if (days < 0) return days === -1 ? "hace 1 día" : `hace ${-days} días`;
+  if (days === 0) return "hoy";
+  return days === 1 ? "mañana" : `en ${days} días`;
+}
+
+function renderForecast(entry) {
+  const li = document.createElement("li");
+  if (entry.days_until < 0) li.classList.add("overdue");
+  else if (entry.days_until <= 2) li.classList.add("soon");
+  const name = document.createElement("span");
+  name.className = "name";
+  name.textContent = entry.name;
+  const due = document.createElement("span");
+  due.className = "due";
+  due.textContent = dueLabel(entry.days_until);
+  due.title = `Cada ~${Math.round(entry.interval_days)} días`;
+  li.append(name, due);
+  return li;
 }
 
 function button(label, className, onClick) {
